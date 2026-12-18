@@ -1,4 +1,4 @@
-streamlit>=1.38.0
+streamlit>=1.38.0,<2.0.0
 torch>=2.2.0
-tokenizers>=0.19.0
+tokenizers>=0.20.0,<0.22.0
 pytest>=8.0.0
