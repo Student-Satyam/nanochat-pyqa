@@ -1,21 +1,22 @@
-import json
+﻿import json
 import os
-from pathlib import Path
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parent.parent
 import streamlit as st
 import torch
 from src.eval_pyqa import load_checkpoint_model
 from src.tokenizer import load_tokenizer
 
-st.set_page_config(page_title="nanochat-pyqa", page_icon="🐍", layout="wide")
-st.title("nanochat-pyqa — Mini GPT Python Q&A")
+st.set_page_config(page_title="nanochat-pyqa", page_icon="ðŸ", layout="wide")
+st.title("nanochat-pyqa â€” Mini GPT Python Q&A")
 st.caption("From-scratch BPE tokenizer + base pretraining + masked SFT + AST syntax evals")
 
-default_root = os.getenv("NANOCHAT_ARTIFACTS", "/content/drive/MyDrive/nanochat-pyqa")
+default_root = os.getenv("NANOCHAT_ARTIFACTS", str(REPO_ROOT / "artifacts"))
 root_dir = Path(st.sidebar.text_input("Artifacts directory", value=default_root))
 tok_path = root_dir / "tokenizer" / "tokenizer.json"
 base_ckpt = root_dir / "checkpoints" / "base.pt"
 sft_ckpt = root_dir / "checkpoints" / "sft.pt"
-eval_path = Path("/content/nanochat-pyqa/artifacts/eval_report.json")
+eval_path = REPO_ROOT / "artifacts" / "eval_val_report.json"
 
 ckpt_choice = st.sidebar.selectbox("Checkpoint", ["sft.pt", "base.pt"])
 temperature = st.sidebar.slider("Temperature", 0.05, 1.5, 0.3, 0.05)
@@ -55,3 +56,4 @@ else:
 if eval_path.exists():
     st.markdown("### Saved Eval Report (base vs. sft)")
     st.json(json.loads(eval_path.read_text(encoding="utf-8")))
+
