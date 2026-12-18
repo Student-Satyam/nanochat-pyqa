@@ -1,18 +1,20 @@
-﻿import json
+import json
 import os
+import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-import sys
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+
 import streamlit as st
 import torch
+
 from src.eval_pyqa import load_checkpoint_model
 from src.tokenizer import load_tokenizer
 
-st.set_page_config(page_title="nanochat-pyqa", page_icon="ðŸ", layout="wide")
-st.title("nanochat-pyqa â€” Mini GPT Python Q&A")
+st.set_page_config(page_title="nanochat-pyqa", page_icon="🐍", layout="wide")
+st.title("nanochat-pyqa — Mini GPT Python Q&A")
 st.caption("From-scratch BPE tokenizer + base pretraining + masked SFT + AST syntax evals")
 
 default_root = os.getenv("NANOCHAT_ARTIFACTS", str(REPO_ROOT / "artifacts"))
@@ -20,7 +22,14 @@ root_dir = Path(st.sidebar.text_input("Artifacts directory", value=default_root)
 tok_path = root_dir / "tokenizer" / "tokenizer.json"
 base_ckpt = root_dir / "checkpoints" / "base.pt"
 sft_ckpt = root_dir / "checkpoints" / "sft.pt"
-eval_path = REPO_ROOT / "artifacts" / "eval_val_report.json"
+
+eval_candidates = [
+    root_dir / "eval_val_report.json",
+    root_dir / "eval_report.json",
+    REPO_ROOT / "artifacts" / "eval_val_report.json",
+    REPO_ROOT / "artifacts" / "eval_report.json",
+]
+eval_path = next((p for p in eval_candidates if p.exists()), eval_candidates[0])
 
 ckpt_choice = st.sidebar.selectbox("Checkpoint", ["sft.pt", "base.pt"])
 temperature = st.sidebar.slider("Temperature", 0.05, 1.5, 0.3, 0.05)
@@ -40,7 +49,11 @@ def load_bundle(tok_file: str, ckpt_file: str, dev: str):
 
 if tok_path.exists() and ckpt_path.exists():
     tok, model = load_bundle(str(tok_path), str(ckpt_path), device)
-    prompt = st.text_area("Ask a Python question", value="How do I reverse a list in Python?", height=90)
+    prompt = st.text_area(
+        "Ask a Python question",
+        value="How do I reverse a list in Python?",
+        height=90,
+    )
     if st.button("Generate"):
         formatted = f"<user>{prompt.strip()}<assistant>"
         idx = torch.tensor([tok.encode(formatted).ids], dtype=torch.long, device=device)
@@ -56,6 +69,10 @@ if tok_path.exists() and ckpt_path.exists():
         st.code(tok.decode(out[0].tolist()), language="python")
 else:
     st.warning(f"Missing tokenizer or checkpoint under {root_dir}.")
+
+if eval_path.exists():
+    st.markdown(f"### Saved Eval Report (`{eval_path.name}`)")
+    st.json(json.loads(eval_path.read_text(encoding="utf-8")))
 
 if eval_path.exists():
     st.markdown("### Saved Eval Report (base vs. sft)")
