@@ -1,9 +1,18 @@
 from pathlib import Path
 import json
-from tokenizers import Tokenizer, decoders, pre_tokenizers, trainers
-from tokenizers.models import BPE
+from tokenizers import Tokenizer
 
 SPECIAL_TOKENS = ["<pad>", "<unk>", "<eos>", "<user>", "<assistant>"]
+
+try:
+    from tokenizers import decoders, pre_tokenizers, trainers
+    from tokenizers.models import BPE
+except ImportError:
+    decoders = None
+    pre_tokenizers = None
+    trainers = None
+    BPE = None
+
 
 def load_jsonl_texts(jsonl_path: Path) -> list[str]:
     texts: list[str] = []
@@ -16,11 +25,16 @@ def load_jsonl_texts(jsonl_path: Path) -> list[str]:
             texts.append(f"<user>{row['prompt']}<assistant>{row['response']}<eos>")
     return texts
 
+
 def train_bpe_tokenizer(
     corpus_texts: list[str],
     vocab_size: int = 300,
     save_dir: Path = Path("artifacts/tokenizer"),
 ) -> Tokenizer:
+    if decoders is None or pre_tokenizers is None or trainers is None or BPE is None:
+        raise ImportError(
+            "Tokenizer training requires tokenizers with decoders, pre_tokenizers, trainers, and BPE."
+        )
     save_dir.mkdir(parents=True, exist_ok=True)
     tokenizer = Tokenizer(BPE(unk_token="<unk>"))
     tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
@@ -34,8 +48,10 @@ def train_bpe_tokenizer(
     tokenizer.save(str(save_dir / "tokenizer.json"))
     return tokenizer
 
+
 def load_tokenizer(tokenizer_path: Path) -> Tokenizer:
     return Tokenizer.from_file(str(tokenizer_path))
+
 
 def format_chat_prompt(prompt: str, response: str | None = None) -> str:
     if response is None:
