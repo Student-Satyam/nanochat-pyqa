@@ -1,7 +1,11 @@
 ﻿import json
 import os
-from pathlib import Path
+from pathlib import Path
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
+import sys
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 import streamlit as st
 import torch
 from src.eval_pyqa import load_checkpoint_model
