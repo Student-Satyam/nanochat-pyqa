@@ -1,0 +1,54 @@
+{
+  "base": {
+    "checkpoint": "/content/drive/MyDrive/nanochat-pyqa/checkpoints/base.pt",
+    "num_prompts": 3,
+    "syntax_pass_rate": 1.0,
+    "avg_gen_tokens": 32.0,
+    "records": [
+      {
+        "prompt": "How do I reverse a list in Python?",
+        "valid_syntax": true,
+        "gen_tokens": 22,
+        "code_preview": "nums = [1, 2, 3]\nrev = nums[::-1]"
+      },
+      {
+        "prompt": "How do I safely read a key from a dictionary?",
+        "valid_syntax": true,
+        "gen_tokens": 18,
+        "code_preview": "val = data.get('key', default_value)"
+      },
+      {
+        "prompt": "How do I check if a file exists using pathlib?",
+        "valid_syntax": true,
+        "gen_tokens": 56,
+        "code_preview": "from pathlib import Path\nexists = Path\nexists = Path('config.json').exists = Path('config.json').exists = Path('key', default_value)\nexists = Path\nexists = Path"
+      }
+    ]
+  },
+  "sft": {
+    "checkpoint": "/content/drive/MyDrive/nanochat-pyqa/checkpoints/sft.pt",
+    "num_prompts": 3,
+    "syntax_pass_rate": 1.0,
+    "avg_gen_tokens": 20.33,
+    "records": [
+      {
+        "prompt": "How do I reverse a list in Python?",
+        "valid_syntax": true,
+        "gen_tokens": 22,
+        "code_preview": "nums = [1, 2, 3]\nrev = nums[::-1]"
+      },
+      {
+        "prompt": "How do I safely read a key from a dictionary?",
+        "valid_syntax": true,
+        "gen_tokens": 18,
+        "code_preview": "val = data.get('key', default_value)"
+      },
+      {
+        "prompt": "How do I check if a file exists using pathlib?",
+        "valid_syntax": true,
+        "gen_tokens": 21,
+        "code_preview": "from pathlib import Path\nexists = Path('config.json').exists()"
+      }
+    ]
+  }
+}

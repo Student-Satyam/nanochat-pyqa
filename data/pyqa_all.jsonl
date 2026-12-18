@@ -1,0 +1,70 @@
+{"prompt": "How do I sort dictionaries by a key?", "response": "```python\nsorted_rows = sorted(rows, key=lambda r: r['score'], reverse=True)\n```"}
+{"prompt": "How do I write a function to add two numbers?", "response": "```python\ndef calc(a, b):\n    return a + b\n```"}
+{"prompt": "How do I filter even numbers from a list?", "response": "```python\nevens = [x for x in nums if x % 2 == 0]\n```"}
+{"prompt": "How do I check if 'city' is in dict d?", "response": "```python\nhas_key = 'city' in d\n```"}
+{"prompt": "How do I merge two dictionaries in Python 3.9+?", "response": "```python\nmerged = dict_a | dict_b\n```"}
+{"prompt": "How do I create a list of 5 zeros?", "response": "```python\nzeros = [0] * 5\n```"}
+{"prompt": "How do I get 'role' from dict d with default None?", "response": "```python\nval = d.get('role', None)\n```"}
+{"prompt": "How do I clamp a number between 0 and 1?", "response": "```python\nclamped = max(0.0, min(1.0, x))\n```"}
+{"prompt": "How do I check if a string is a palindrome?", "response": "```python\nis_pal = s == s[::-1]\n```"}
+{"prompt": "How do I get the file stem of 'config.yaml' using pathlib?", "response": "```python\nfrom pathlib import Path\nstem = Path('config.yaml').stem\n```"}
+{"prompt": "How do I check if 'path' is in dict d?", "response": "```python\nhas_key = 'path' in d\n```"}
+{"prompt": "How do I check if 'role' is in dict d?", "response": "```python\nhas_key = 'role' in d\n```"}
+{"prompt": "How do I pair two lists together in a loop?", "response": "```python\nfor a, b in zip(keys, values):\n    print(a, b)\n```"}
+{"prompt": "How do I generate the first 5 squares in Python?", "response": "```python\nsqs = [i * i for i in range(5)]\n```"}
+{"prompt": "How do I handle KeyError in a try/except block?", "response": "```python\ntry:\n    run_step()\nexcept KeyError as err:\n    print(err)\n```"}
+{"prompt": "How do I create a list of 10 zeros?", "response": "```python\nzeros = [0] * 10\n```"}
+{"prompt": "How do I generate the first 50 squares in Python?", "response": "```python\nsqs = [i * i for i in range(50)]\n```"}
+{"prompt": "How do I sum numbers from 0 to 99?", "response": "```python\ntotal = sum(range(100))\n```"}
+{"prompt": "How do I check if 'score' is in dict d?", "response": "```python\nhas_key = 'score' in d\n```"}
+{"prompt": "How do I check if 'token' is in dict d?", "response": "```python\nhas_key = 'token' in d\n```"}
+{"prompt": "How do I count frequencies of items in a list?", "response": "```python\nfrom collections import Counter\ncounts = Counter(items)\n```"}
+{"prompt": "How do I swap two variables without a temp variable?", "response": "```python\na, b = b, a\n```"}
+{"prompt": "How do I generate the first 10 squares in Python?", "response": "```python\nsqs = [i * i for i in range(10)]\n```"}
+{"prompt": "How do I write JSON to a file with indentation?", "response": "```python\nimport json\nwith open('out.json', 'w', encoding='utf-8') as f:\n    json.dump(payload, f, indent=2)\n```"}
+{"prompt": "How do I handle ValueError in a try/except block?", "response": "```python\ntry:\n    run_step()\nexcept ValueError as err:\n    print(err)\n```"}
+{"prompt": "How do I check if 'status' is in dict d?", "response": "```python\nhas_key = 'status' in d\n```"}
+{"prompt": "How do I get the file stem of 'train.jsonl' using pathlib?", "response": "```python\nfrom pathlib import Path\nstem = Path('train.jsonl').stem\n```"}
+{"prompt": "How do I write a function to multiply two numbers?", "response": "```python\ndef calc(a, b):\n    return a * b\n```"}
+{"prompt": "How do I check if 'name' is in dict d?", "response": "```python\nhas_key = 'name' in d\n```"}
+{"prompt": "How do I sum numbers from 0 to 9?", "response": "```python\ntotal = sum(range(10))\n```"}
+{"prompt": "How do I sum numbers from 0 to 49?", "response": "```python\ntotal = sum(range(50))\n```"}
+{"prompt": "How do I get the parent folder of 'data.json' using pathlib?", "response": "```python\nfrom pathlib import Path\nparent = Path('data.json').parent\n```"}
+{"prompt": "How do I remove duplicates while keeping order?", "response": "```python\nunique = list(dict.fromkeys(items))\n```"}
+{"prompt": "How do I get 'path' from dict d with default None?", "response": "```python\nval = d.get('path', None)\n```"}
+{"prompt": "How do I sum numbers from 0 to 4?", "response": "```python\ntotal = sum(range(5))\n```"}
+{"prompt": "How do I get the parent folder of 'train.jsonl' using pathlib?", "response": "```python\nfrom pathlib import Path\nparent = Path('train.jsonl').parent\n```"}
+{"prompt": "How do I read a UTF-8 text file safely?", "response": "```python\nwith open('notes.txt', 'r', encoding='utf-8') as f:\n    content = f.read()\n```"}
+{"prompt": "How do I reverse a list in Python?", "response": "```python\nnums = [1, 2, 3]\nrev = nums[::-1]\n```"}
+{"prompt": "How do I handle TypeError in a try/except block?", "response": "```python\ntry:\n    run_step()\nexcept TypeError as err:\n    print(err)\n```"}
+{"prompt": "How do I get the parent folder of 'model.pt' using pathlib?", "response": "```python\nfrom pathlib import Path\nparent = Path('model.pt').parent\n```"}
+{"prompt": "How do I handle IndexError in a try/except block?", "response": "```python\ntry:\n    run_step()\nexcept IndexError as err:\n    print(err)\n```"}
+{"prompt": "How do I get the file stem of 'data.json' using pathlib?", "response": "```python\nfrom pathlib import Path\nstem = Path('data.json').stem\n```"}
+{"prompt": "How do I generate the first 20 squares in Python?", "response": "```python\nsqs = [i * i for i in range(20)]\n```"}
+{"prompt": "How do I get the file stem of 'model.pt' using pathlib?", "response": "```python\nfrom pathlib import Path\nstem = Path('model.pt').stem\n```"}
+{"prompt": "How do I get 'city' from dict d with default None?", "response": "```python\nval = d.get('city', None)\n```"}
+{"prompt": "How do I get 'status' from dict d with default None?", "response": "```python\nval = d.get('status', None)\n```"}
+{"prompt": "How do I catch ZeroDivisionError cleanly?", "response": "```python\ntry:\n    result = a / b\nexcept ZeroDivisionError:\n    result = 0.0\n```"}
+{"prompt": "How do I write a function to subtract two numbers?", "response": "```python\ndef calc(a, b):\n    return a - b\n```"}
+{"prompt": "How do I get the parent folder of 'config.yaml' using pathlib?", "response": "```python\nfrom pathlib import Path\nparent = Path('config.yaml').parent\n```"}
+{"prompt": "How do I check if 'age' is in dict d?", "response": "```python\nhas_key = 'age' in d\n```"}
+{"prompt": "How do I generate the first 100 squares in Python?", "response": "```python\nsqs = [i * i for i in range(100)]\n```"}
+{"prompt": "How do I write a function to floor divide two numbers?", "response": "```python\ndef calc(a, b):\n    return a // b\n```"}
+{"prompt": "How do I handle FileNotFoundError in a try/except block?", "response": "```python\ntry:\n    run_step()\nexcept FileNotFoundError as err:\n    print(err)\n```"}
+{"prompt": "How do I get the parent folder of 'report.txt' using pathlib?", "response": "```python\nfrom pathlib import Path\nparent = Path('report.txt').parent\n```"}
+{"prompt": "How do I safely read a key from a dictionary?", "response": "```python\nval = data.get('key', default_value)\n```"}
+{"prompt": "How do I check if a file exists using pathlib?", "response": "```python\nfrom pathlib import Path\nexists = Path('config.json').exists()\n```"}
+{"prompt": "How do I sum numbers from 0 to 19?", "response": "```python\ntotal = sum(range(20))\n```"}
+{"prompt": "How do I get 'age' from dict d with default None?", "response": "```python\nval = d.get('age', None)\n```"}
+{"prompt": "How do I create a list of squares with list comprehension?", "response": "```python\nsquares = [x * x for x in range(10)]\n```"}
+{"prompt": "How do I create a list of 100 zeros?", "response": "```python\nzeros = [0] * 100\n```"}
+{"prompt": "How do I get the file stem of 'report.txt' using pathlib?", "response": "```python\nfrom pathlib import Path\nstem = Path('report.txt').stem\n```"}
+{"prompt": "How do I get 'token' from dict d with default None?", "response": "```python\nval = d.get('token', None)\n```"}
+{"prompt": "How do I get 'score' from dict d with default None?", "response": "```python\nval = d.get('score', None)\n```"}
+{"prompt": "How do I define a function with a default argument?", "response": "```python\ndef greet(name: str = 'friend') -> str:\n    return f'Hello, {name}'\n```"}
+{"prompt": "How do I flatten a list of lists?", "response": "```python\nflat = [x for row in matrix for x in row]\n```"}
+{"prompt": "How do I create a list of 20 zeros?", "response": "```python\nzeros = [0] * 20\n```"}
+{"prompt": "How do I create a list of 50 zeros?", "response": "```python\nzeros = [0] * 50\n```"}
+{"prompt": "How do I get 'name' from dict d with default None?", "response": "```python\nval = d.get('name', None)\n```"}
+{"prompt": "How do I iterate with index and value in a list?", "response": "```python\nfor i, item in enumerate(items):\n    print(i, item)\n```"}
+{"prompt": "How do I unpack the first and last elements of a list?", "response": "```python\nfirst, *middle, last = values\n```"}

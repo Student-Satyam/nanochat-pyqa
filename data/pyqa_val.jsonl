@@ -1,0 +1,14 @@
+{"prompt": "How do I sum numbers from 0 to 19?", "response": "```python\ntotal = sum(range(20))\n```"}
+{"prompt": "How do I get 'age' from dict d with default None?", "response": "```python\nval = d.get('age', None)\n```"}
+{"prompt": "How do I create a list of squares with list comprehension?", "response": "```python\nsquares = [x * x for x in range(10)]\n```"}
+{"prompt": "How do I create a list of 100 zeros?", "response": "```python\nzeros = [0] * 100\n```"}
+{"prompt": "How do I get the file stem of 'report.txt' using pathlib?", "response": "```python\nfrom pathlib import Path\nstem = Path('report.txt').stem\n```"}
+{"prompt": "How do I get 'token' from dict d with default None?", "response": "```python\nval = d.get('token', None)\n```"}
+{"prompt": "How do I get 'score' from dict d with default None?", "response": "```python\nval = d.get('score', None)\n```"}
+{"prompt": "How do I define a function with a default argument?", "response": "```python\ndef greet(name: str = 'friend') -> str:\n    return f'Hello, {name}'\n```"}
+{"prompt": "How do I flatten a list of lists?", "response": "```python\nflat = [x for row in matrix for x in row]\n```"}
+{"prompt": "How do I create a list of 20 zeros?", "response": "```python\nzeros = [0] * 20\n```"}
+{"prompt": "How do I create a list of 50 zeros?", "response": "```python\nzeros = [0] * 50\n```"}
+{"prompt": "How do I get 'name' from dict d with default None?", "response": "```python\nval = d.get('name', None)\n```"}
+{"prompt": "How do I iterate with index and value in a list?", "response": "```python\nfor i, item in enumerate(items):\n    print(i, item)\n```"}
+{"prompt": "How do I unpack the first and last elements of a list?", "response": "```python\nfirst, *middle, last = values\n```"}

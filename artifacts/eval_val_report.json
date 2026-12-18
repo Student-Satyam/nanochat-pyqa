@@ -1,0 +1,187 @@
+{
+  "val_size": 14,
+  "base": {
+    "checkpoint": "/content/drive/MyDrive/nanochat-pyqa/checkpoints/base.pt",
+    "num_prompts": 14,
+    "syntax_pass_rate": 0.9286,
+    "avg_gen_tokens": 15.5,
+    "records": [
+      {
+        "prompt": "How do I sum numbers from 0 to 19?",
+        "valid_syntax": true,
+        "gen_tokens": 14,
+        "code_preview": "total = sum(range(50))"
+      },
+      {
+        "prompt": "How do I get 'age' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('path', None)"
+      },
+      {
+        "prompt": "How do I create a list of squares with list comprehension?",
+        "valid_syntax": true,
+        "gen_tokens": 11,
+        "code_preview": "zeros = [0]"
+      },
+      {
+        "prompt": "How do I create a list of 100 zeros?",
+        "valid_syntax": true,
+        "gen_tokens": 13,
+        "code_preview": "zeros = [0] * 10"
+      },
+      {
+        "prompt": "How do I get the file stem of 'report.txt' using pathlib?",
+        "valid_syntax": true,
+        "gen_tokens": 20,
+        "code_preview": "from pathlib import Path\nstem = Path('report.txt').stem"
+      },
+      {
+        "prompt": "How do I get 'token' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('status', None)"
+      },
+      {
+        "prompt": "How do I get 'score' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('path', None)"
+      },
+      {
+        "prompt": "How do I define a function with a default argument?",
+        "valid_syntax": true,
+        "gen_tokens": 13,
+        "code_preview": "a, b = b, a"
+      },
+      {
+        "prompt": "How do I flatten a list of lists?",
+        "valid_syntax": true,
+        "gen_tokens": 11,
+        "code_preview": "zeros = [0]"
+      },
+      {
+        "prompt": "How do I create a list of 20 zeros?",
+        "valid_syntax": true,
+        "gen_tokens": 11,
+        "code_preview": "zeros = [0]"
+      },
+      {
+        "prompt": "How do I create a list of 50 zeros?",
+        "valid_syntax": true,
+        "gen_tokens": 13,
+        "code_preview": "zeros = [0] * 5"
+      },
+      {
+        "prompt": "How do I get 'name' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('path', None)"
+      },
+      {
+        "prompt": "How do I iterate with index and value in a list?",
+        "valid_syntax": true,
+        "gen_tokens": 36,
+        "code_preview": "with open('notes.txt', 'r', encoding='utf-8') as f:\n    content = f.read()"
+      },
+      {
+        "prompt": "How do I unpack the first and last elements of a list?",
+        "valid_syntax": false,
+        "gen_tokens": 11,
+        "code_preview": "fromkeys(items))"
+      }
+    ]
+  },
+  "sft": {
+    "checkpoint": "/content/drive/MyDrive/nanochat-pyqa/checkpoints/sft.pt",
+    "num_prompts": 14,
+    "syntax_pass_rate": 0.7143,
+    "avg_gen_tokens": 16.07,
+    "records": [
+      {
+        "prompt": "How do I sum numbers from 0 to 19?",
+        "valid_syntax": true,
+        "gen_tokens": 14,
+        "code_preview": "total = sum(range(50))"
+      },
+      {
+        "prompt": "How do I get 'age' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('role', None)"
+      },
+      {
+        "prompt": "How do I create a list of squares with list comprehension?",
+        "valid_syntax": false,
+        "gen_tokens": 11,
+        "code_preview": "fromkeys(items))"
+      },
+      {
+        "prompt": "How do I create a list of 100 zeros?",
+        "valid_syntax": true,
+        "gen_tokens": 13,
+        "code_preview": "zeros = [0] * 10"
+      },
+      {
+        "prompt": "How do I get the file stem of 'report.txt' using pathlib?",
+        "valid_syntax": true,
+        "gen_tokens": 20,
+        "code_preview": "from pathlib import Path\nstem = Path('report.txt').stem"
+      },
+      {
+        "prompt": "How do I get 'token' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('status', None)"
+      },
+      {
+        "prompt": "How do I get 'score' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('path', None)"
+      },
+      {
+        "prompt": "How do I define a function with a default argument?",
+        "valid_syntax": false,
+        "gen_tokens": 10,
+        "code_preview": "for a * b"
+      },
+      {
+        "prompt": "How do I flatten a list of lists?",
+        "valid_syntax": true,
+        "gen_tokens": 13,
+        "code_preview": "zeros = [0] * 10"
+      },
+      {
+        "prompt": "How do I create a list of 20 zeros?",
+        "valid_syntax": false,
+        "gen_tokens": 20,
+        "code_preview": "zeros = [0] * i for i in range(20)]"
+      },
+      {
+        "prompt": "How do I create a list of 50 zeros?",
+        "valid_syntax": true,
+        "gen_tokens": 13,
+        "code_preview": "zeros = [0] * 5"
+      },
+      {
+        "prompt": "How do I get 'name' from dict d with default None?",
+        "valid_syntax": true,
+        "gen_tokens": 16,
+        "code_preview": "val = d.get('city', None)"
+      },
+      {
+        "prompt": "How do I iterate with index and value in a list?",
+        "valid_syntax": true,
+        "gen_tokens": 36,
+        "code_preview": "with open('notes.txt', 'r', encoding='utf-8') as f:\n    content = f.read()"
+      },
+      {
+        "prompt": "How do I unpack the first and last elements of a list?",
+        "valid_syntax": false,
+        "gen_tokens": 11,
+        "code_preview": "fromkeys(items))"
+      }
+    ]
+  }
+}

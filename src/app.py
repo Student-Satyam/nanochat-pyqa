@@ -1,20 +1,57 @@
-﻿from pathlib import Path
-import json, os
+import json
+import os
+from pathlib import Path
 import streamlit as st
+import torch
+from src.eval_pyqa import load_checkpoint_model
+from src.tokenizer import load_tokenizer
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-ARTIFACTS_DIR = Path(os.getenv("NANOCHAT_ARTIFACTS", str(REPO_ROOT / "artifacts")))
-EVAL_PATH = REPO_ROOT / "artifacts" / "eval_val_report.json"
+st.set_page_config(page_title="nanochat-pyqa", page_icon="🐍", layout="wide")
+st.title("nanochat-pyqa — Mini GPT Python Q&A")
+st.caption("From-scratch BPE tokenizer + base pretraining + masked SFT + AST syntax evals")
 
-st.set_page_config(page_title="nanochat-pyqa", layout="wide")
-st.title("nanochat-pyqa")
-st.caption("0.85M-parameter Python Q&A mini-GPT demo")
+default_root = os.getenv("NANOCHAT_ARTIFACTS", "/content/drive/MyDrive/nanochat-pyqa")
+root_dir = Path(st.sidebar.text_input("Artifacts directory", value=default_root))
+tok_path = root_dir / "tokenizer" / "tokenizer.json"
+base_ckpt = root_dir / "checkpoints" / "base.pt"
+sft_ckpt = root_dir / "checkpoints" / "sft.pt"
+eval_path = Path("/content/nanochat-pyqa/artifacts/eval_report.json")
 
-tok_path = ARTIFACTS_DIR / "tokenizer" / "tokenizer.json"
-sft_ckpt = ARTIFACTS_DIR / "checkpoints" / "sft.pt"
-if not (tok_path.exists() and sft_ckpt.exists()):
-st.info("Place tokenizer.json and checkpoints/sft.pt under artifacts/ for live generation.")
+ckpt_choice = st.sidebar.selectbox("Checkpoint", ["sft.pt", "base.pt"])
+temperature = st.sidebar.slider("Temperature", 0.05, 1.5, 0.3, 0.05)
+top_k = st.sidebar.slider("Top-K", 1, 50, 10, 1)
+max_new_tokens = st.sidebar.slider("Max new tokens", 16, 160, 64, 8)
 
-if EVAL_PATH.exists():
-st.subheader("Validation Eval Report")
-st.json(json.loads(EVAL_PATH.read_text(encoding="utf-8")))
+device = "cuda" if torch.cuda.is_available() else "cpu"
+ckpt_path = sft_ckpt if ckpt_choice == "sft.pt" else base_ckpt
+
+
+@st.cache_resource
+def load_bundle(tok_file: str, ckpt_file: str, dev: str):
+    tok = load_tokenizer(Path(tok_file))
+    model = load_checkpoint_model(Path(ckpt_file), dev)
+    return tok, model
+
+
+if tok_path.exists() and ckpt_path.exists():
+    tok, model = load_bundle(str(tok_path), str(ckpt_path), device)
+    prompt = st.text_area("Ask a Python question", value="How do I reverse a list in Python?", height=90)
+    if st.button("Generate"):
+        formatted = f"<user>{prompt.strip()}<assistant>"
+        idx = torch.tensor([tok.encode(formatted).ids], dtype=torch.long, device=device)
+        eos_id = tok.token_to_id("<eos>")
+        out = model.generate(
+            idx,
+            max_new_tokens=max_new_tokens,
+            temperature=temperature,
+            top_k=top_k,
+            eos_id=eos_id,
+        )
+        st.markdown("### Output")
+        st.code(tok.decode(out[0].tolist()), language="python")
+else:
+    st.warning(f"Missing tokenizer or checkpoint under {root_dir}.")
+
+if eval_path.exists():
+    st.markdown("### Saved Eval Report (base vs. sft)")
+    st.json(json.loads(eval_path.read_text(encoding="utf-8")))

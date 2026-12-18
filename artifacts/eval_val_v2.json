@@ -1,0 +1,240 @@
+{
+  "base": {
+    "syntax_pass_rate": 0.9286,
+    "eos_stop_rate": 1.0,
+    "avg_token_f1": 0.6557,
+    "details": [
+      {
+        "prompt": "How do I sum numbers from 0 to 19?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.889,
+        "pred": "total = sum(range(50))",
+        "ref": "total = sum(range(20))"
+      },
+      {
+        "prompt": "How do I get 'age' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('path', None)",
+        "ref": "val = d.get('age', None)"
+      },
+      {
+        "prompt": "How do I create a list of squares with list comprehension?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.316,
+        "pred": "zeros = [0]",
+        "ref": "squares = [x * x for x in range(10)]"
+      },
+      {
+        "prompt": "How do I create a list of 100 zeros?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.857,
+        "pred": "zeros = [0] * 10",
+        "ref": "zeros = [0] * 100"
+      },
+      {
+        "prompt": "How do I get the file stem of 'report.txt' using pathlib?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 1.0,
+        "pred": "from pathlib import Path\nstem = Path('report.txt').stem",
+        "ref": "from pathlib import Path\nstem = Path('report.txt').stem"
+      },
+      {
+        "prompt": "How do I get 'token' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('path', None)",
+        "ref": "val = d.get('token', None)"
+      },
+      {
+        "prompt": "How do I get 'score' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('city', None)",
+        "ref": "val = d.get('score', None)"
+      },
+      {
+        "prompt": "How do I define a function with a default argument?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.129,
+        "pred": "a, b = b, a",
+        "ref": "def greet(name: str = 'friend') -> str:\n    return f'Hello, {name}'"
+      },
+      {
+        "prompt": "How do I flatten a list of lists?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.333,
+        "pred": "zeros = [0]",
+        "ref": "flat = [x for row in matrix for x in row]"
+      },
+      {
+        "prompt": "How do I create a list of 20 zeros?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.833,
+        "pred": "zeros = [0]",
+        "ref": "zeros = [0] * 20"
+      },
+      {
+        "prompt": "How do I create a list of 50 zeros?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.857,
+        "pred": "zeros = [0] * 5",
+        "ref": "zeros = [0] * 50"
+      },
+      {
+        "prompt": "How do I get 'name' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('path', None)",
+        "ref": "val = d.get('name', None)"
+      },
+      {
+        "prompt": "How do I iterate with index and value in a list?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.298,
+        "pred": "with open('notes.txt', 'r', encoding='utf-8') as f:\n    content = f.read()",
+        "ref": "for i, item in enumerate(items):\n    print(i, item)"
+      },
+      {
+        "prompt": "How do I unpack the first and last elements of a list?",
+        "valid_syntax": false,
+        "hit_eos": true,
+        "token_f1": 0.0,
+        "pred": "fromkeys(items))",
+        "ref": "first, *middle, last = values"
+      }
+    ]
+  },
+  "sft": {
+    "syntax_pass_rate": 0.7857,
+    "eos_stop_rate": 1.0,
+    "avg_token_f1": 0.6414,
+    "details": [
+      {
+        "prompt": "How do I sum numbers from 0 to 19?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.889,
+        "pred": "total = sum(range(50))",
+        "ref": "total = sum(range(20))"
+      },
+      {
+        "prompt": "How do I get 'age' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('role', None)",
+        "ref": "val = d.get('age', None)"
+      },
+      {
+        "prompt": "How do I create a list of squares with list comprehension?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.476,
+        "pred": "zeros = [0] * 10",
+        "ref": "squares = [x * x for x in range(10)]"
+      },
+      {
+        "prompt": "How do I create a list of 100 zeros?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.857,
+        "pred": "zeros = [0] * 10",
+        "ref": "zeros = [0] * 100"
+      },
+      {
+        "prompt": "How do I get the file stem of 'report.txt' using pathlib?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 1.0,
+        "pred": "from pathlib import Path\nstem = Path('report.txt').stem",
+        "ref": "from pathlib import Path\nstem = Path('report.txt').stem"
+      },
+      {
+        "prompt": "How do I get 'token' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('status', None)",
+        "ref": "val = d.get('token', None)"
+      },
+      {
+        "prompt": "How do I get 'score' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('path', None)",
+        "ref": "val = d.get('score', None)"
+      },
+      {
+        "prompt": "How do I define a function with a default argument?",
+        "valid_syntax": false,
+        "hit_eos": true,
+        "token_f1": 0.0,
+        "pred": "for a * b",
+        "ref": "def greet(name: str = 'friend') -> str:\n    return f'Hello, {name}'"
+      },
+      {
+        "prompt": "How do I flatten a list of lists?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.3,
+        "pred": "zeros = [0] * 10",
+        "ref": "flat = [x for row in matrix for x in row]"
+      },
+      {
+        "prompt": "How do I create a list of 20 zeros?",
+        "valid_syntax": false,
+        "hit_eos": true,
+        "token_f1": 0.636,
+        "pred": "zeros = [0] * i for x in range(20)]",
+        "ref": "zeros = [0] * 20"
+      },
+      {
+        "prompt": "How do I create a list of 50 zeros?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.857,
+        "pred": "zeros = [0] * 5",
+        "ref": "zeros = [0] * 50"
+      },
+      {
+        "prompt": "How do I get 'name' from dict d with default None?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.917,
+        "pred": "val = d.get('city', None)",
+        "ref": "val = d.get('name', None)"
+      },
+      {
+        "prompt": "How do I iterate with index and value in a list?",
+        "valid_syntax": true,
+        "hit_eos": true,
+        "token_f1": 0.298,
+        "pred": "with open('notes.txt', 'r', encoding='utf-8') as f:\n    content = f.read()",
+        "ref": "for i, item in enumerate(items):\n    print(i, item)"
+      },
+      {
+        "prompt": "How do I unpack the first and last elements of a list?",
+        "valid_syntax": false,
+        "hit_eos": true,
+        "token_f1": 0.0,
+        "pred": "fromkeys(items))",
+        "ref": "first, *middle, last = values"
+      }
+    ]
+  }
+}
